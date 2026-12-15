@@ -1,0 +1,9 @@
+name,full_address,city,state,phone,site,type,reviews,rating,place_id
+"Harbor Bistro 100","100 Sample Blvd, Pelican Cove, SC","Pelican Cove","SC","202-555-0101","harborbistro.example","American restaurant",487,4.5,"sample-1"
+"Tacos Costaverde","200 Example Hwy, Harborview, SC","Harborview","SC","202-555-0102","","Mexican restaurant",210,4.6,"sample-2"
+"Tidal Bowls","300 Demo Rd, Pelican Cove, SC","Pelican Cove","SC","202-555-0103","tidalbowls.example","Health food restaurant",95,4.7,"sample-3"
+"Anchorlines Raw Bar","400 Sample Ave, Saltmarsh, SC","Saltmarsh","SC","202-555-0104","","Seafood restaurant",1247,4.4,"sample-4"
+"The Original Seaside","500 Example St, Pelican Cove, SC","Pelican Cove","SC","202-555-0105","","Bar & Grill",892,4.3,"sample-5"
+"Tiny Mom-and-Pop Cafe","555 Main St, Brookfield, SC","Brookfield","SC","202-555-0106","","Cafe",42,4.0,"sample-6"
+"Brand New Spot","100 New Rd, Harborview North, SC","Harborview North","SC","202-555-0107","","Restaurant",18,4.8,"sample-7"
+"No Data Place","999 Nowhere St, Lorne, SC","Lorne","SC","202-555-0108","","Restaurant",,,"sample-8"

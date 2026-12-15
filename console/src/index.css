@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/* Operator console dark token system.
+   Tier colors are the primary scan channel (header, table chips, both histograms,
+   confusion diagonal). Accent (sky) is distinct from every tier so "selected" never
+   reads as a tier. */
+@theme {
+  --color-bg: #0F172A;        /* slate 900 */
+  --color-panel: #1E293B;     /* slate 800 */
+  --color-panel2: #0B1220;    /* deeper inset */
+  --color-border: #334155;    /* slate 700 */
+  --color-ink: #E2E8F0;       /* primary text */
+  --color-muted: #94A3B8;     /* lifetime_estimate / de-emphasized */
+  --color-faint: #475569;     /* null-cell dot */
+  --color-accent: #38BDF8;    /* sky 400 — selection / slider fill */
+
+  --color-high: #22C55E;      /* emerald 500 */
+  --color-mid: #3B82F6;       /* blue 500 */
+  --color-low: #F59E0B;       /* amber 500 */
+  --color-unknown: #6B7280;   /* gray 500 */
+  --color-miss: #EF4444;      /* red 500 — confusion miss / warning */
+
+  --color-region: #A78BFA;    /* violet 400 — region facet channel */
+  --color-origin: #E879F9;    /* fuchsia 400 — origin facet channel */
+
+  --font-mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", monospace;
+}
+
+/* Derived semantic aliases — every literal the components carried, named once.
+   Pure references onto the @theme palette above (plus the alpha tints), so a
+   future retheme is a token-set swap, not a component sweep. */
+:root {
+  --color-on-fill: var(--color-panel2);         /* ink on accent/tier-filled chips & buttons */
+  --color-veil: rgba(0, 0, 0, 0.55);            /* detail-drawer overlay */
+  --color-high-tint: rgba(34, 197, 94, 0.18);   /* confusion-matrix diagonal (high @ 18%) */
+  --color-miss-tint: rgba(239, 68, 68, 0.16);   /* confusion-matrix miss (miss @ 16%) */
+  --color-low-tint: rgba(245, 158, 11, 0.08);   /* calibration warning well (low @ 8%) */
+
+  /* Pipeline state ramp (cool→warm = colder→hotter outcome) */
+  --color-status-unworked: var(--color-unknown);
+  --color-status-in-canvass: var(--color-low);
+  --color-status-canvassed: var(--color-mid);
+  --color-status-lead: var(--color-accent);
+  --color-status-converted: var(--color-high);
+
+  /* Priority ramp */
+  --color-priority-fire: var(--color-miss);
+  --color-priority-hot: var(--color-low);
+  --color-priority-warm: var(--color-mid);
+  --color-priority-cold: var(--color-unknown);
+  --color-priority-dead: var(--color-faint);
+
+  /* Chain-scale classification (ADR-003) */
+  --color-chain-independent: var(--color-high);
+  --color-chain-small-local: var(--color-mid);
+  --color-chain-regional: var(--color-low);
+  --color-chain-national: var(--color-miss);
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+}
+* { box-sizing: border-box; }
+
+/* tabular figures everywhere numeric so columns of counts/metrics align (§5) */
+.tabular { font-variant-numeric: tabular-nums; font-family: var(--font-mono); }

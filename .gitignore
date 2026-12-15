@@ -1,0 +1,10 @@
+node_modules/
+dist/
+cache/
+.env
+.env.local
+input/*
+!input/sample.csv
+output/
+*.log
+.DS_Store
