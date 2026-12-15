@@ -1,0 +1,5 @@
+query,entity_name,formation_date,entity_type,entity_status,incorporated_state,address,contact_name,contact_role
+sample-1,Harbor Bistro 100 LLC,03/14/2011,Limited Liability Company,Good Standing,SC,"100 Sample Blvd, Pelican Cove, SC",,
+sample-2,Tacos Costaverde LLC,06/02/2019,Limited Liability Company,Good Standing,SC,"200 Example Hwy, Harborview, SC",,
+sample-4,Anchorlines Raw Bar Inc,09/21/2004,Corporation,Good Standing,SC,"400 Sample Ave, Saltmarsh, SC",,
+sample-5,Seaside Holdings LLC,01/05/2016,Limited Liability Company,Dissolved,SC,"1 Other Rd, Elsewhere, SC",,
