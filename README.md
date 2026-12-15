@@ -37,7 +37,7 @@ The registry and licence modules are written against South Carolina's public sou
 ## Tests
 
 ```bash
-npm test                                   # 16 pure unit-test scripts, no network
+npm test                                   # 17 pure unit-test scripts, no network
 cd console && npm install && npm run build # operator console type-check and bundle
 ```
 
