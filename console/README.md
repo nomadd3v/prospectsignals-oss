@@ -17,6 +17,14 @@ Open `http://localhost:5189` .
 Needs `console/.env.local` with `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY`
 (the same project as `../.env`).
 
+## Access controls
+
+- The dev server binds `127.0.0.1` only (`vite.config.ts`), so it is not reachable from the network.
+- The two write endpoints (`/api/export`, `/api/adopt`) additionally require a same-origin JSON request with a loopback `Host`.
+- Optional token: set `CONSOLE_TOKEN` in the environment before `npm run dev` and the write endpoints also require it
+  (`x-console-token` header, constant-time compare). The page asks for it once per tab on the first 401. The console has no
+  user sign-in; the token is a shared secret for the machine you run it on, not an account system.
+
 ## Stages (Slice 1 — read-side)
 
 - **DATA** — browse all universe rows: tier chips, velocity + accel glyph, source

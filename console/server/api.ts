@@ -7,6 +7,7 @@ import { spawn } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve, relative, isAbsolute } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { tokenOk } from './auth'
 
 // console/server/api.ts → repo root is two levels up.
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..')
@@ -155,6 +156,7 @@ export function apiPlugin(): Plugin {
       server.middlewares.use((req, res, next) => {
         if (req.method !== 'POST' || !req.url?.startsWith('/api/')) return next()
         if (!isTrustedRequest(req)) return sendJson(res, 403, { ok: false, error: 'forbidden' })
+        if (!tokenOk(process.env.CONSOLE_TOKEN, req.headers)) return sendJson(res, 401, { ok: false, error: 'console token required' })
         if (req.url === '/api/export') {
           handleExport(req, res).catch((e) => sendJson(res, 400, { ok: false, error: e instanceof Error ? e.message : 'bad request' }))
           return
