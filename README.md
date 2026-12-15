@@ -55,6 +55,12 @@ TypeScript (Node 20+, `tsx`), `csv-parse`/`csv-stringify`/`exceljs`, `cheerio`, 
 
 Real prospect data, internal planning docs and vendor-specific campaign builders were removed, and the scripts that pull chamber and licence lists are not included (you supply the CSVs). Comments that mention "ADR-00x" refer to design notes that are not included. Database setup is `supabase/bb/001_prospectsignals_universe.sql` and expects a companion tracker schema (`bb_prospect`) that provides `current_rep_id()`.
 
+## Development history
+
+This public copy starts with a fresh history. The product was built in a private repository; this card is generated from that repository's git log (all branches) and GitHub's language stats on 2026-12-14.
+
+![Development history](docs/development-history.svg)
+
 ## License
 
 All rights reserved; source shown for portfolio review.
